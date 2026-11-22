@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF7EF">
+<title>Ambaar — Every carton, counted</title>
+<meta name="description" content="Ambaar (انبار): stock, invoices and receivables for distributors and wholesalers. Cartons and pieces, WhatsApp invoices, udhaar tracking. Designed & developed by TMX Digital Solutions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5C55'/%3E%3Cpath fill='%23FBF7EF' d='M7 36C12 50 25 55 35 54C45 53 54 47 57 32C52 41 45 45.5 35 46C25 46.5 14 44 7 36Z'/%3E%3Cg fill='%23E9A23B'%3E%3Cpath d='M24.5 30L32 37.5L24.5 45L17 37.5Z'/%3E%3Cpath d='M39.5 30L47 37.5L39.5 45L32 37.5Z'/%3E%3Cpath d='M32 15L39.5 22.5L32 30L24.5 22.5Z'/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500,100;0,9..144,600,100;1,9..144,500,100&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--card:#fff;--teal:#0F5C55;--teal-d:#0B4842;--teal-l:#E3EFEC;--teal-xl:#F0F6F4;--amber:#E9A23B;--amber-d:#B8761A;--amber-l:#FCEFD9;--ink:#13262B;--muted:#5A6B70;--line:#E6E1D6;--red:#B42318;--red-l:#FDECEA;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;font-weight:500;line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-weight:700;line-height:1.9}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section{padding:104px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--teal);background:var(--teal-l);padding:6px 14px;border-radius:100px}
+.eyebrow .ur{font-size:13px;line-height:1;color:var(--teal-d);opacity:.8}
+.h2{font-size:clamp(34px,4.4vw,54px);margin:16px 0 14px}
+.lead{color:var(--muted);max-width:580px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:100px;padding:15px 26px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
+.btn-p{background:var(--teal);color:#fff}.btn-p:hover{background:var(--teal-d);transform:translateY(-1px);box-shadow:0 10px 24px #0F5C5533}
+.btn-s{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn-s:hover{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.btn svg{width:18px;height:18px}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:84px;display:flex;align-items:center;transition:background .3s,box-shadow .3s,height .3s}
+.nav.scrolled{background:#FBF7EFf0;backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line),0 10px 30px #13262B0d;height:70px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:46px;height:32px}
+.logo b{font:600 27px/1 'Fraunces',serif;font-variation-settings:'SOFT' 100;letter-spacing:-.02em}
+.logo .ur{font-size:17px;color:var(--teal);line-height:1;margin-top:6px;padding-left:10px;border-left:1.5px solid #0F5C5533}
+.links{display:flex;gap:30px;list-style:none;margin:0;padding:0}.links a{text-decoration:none;font-weight:500;font-size:16px;color:var(--muted)}.links a:hover{color:var(--teal)}
+.nav .btn{padding:12px 20px}
+.burger{display:none;width:44px;height:44px;border:0;background:var(--teal-l);border-radius:50%;padding:13px 12px}
+.burger span{display:block;height:2px;background:var(--ink);margin:4px 0;border-radius:2px;transition:.3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+/* hero */
+.hero{padding:160px 0 130px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,#E3EFEC 0%,#FBF7EF00 68%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;position:relative}
+.hero h1{font-size:clamp(46px,6.4vw,84px);margin:22px 0 22px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero .lead{font-size:19px}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 40px}
+.facts{display:flex;gap:36px;flex-wrap:wrap}
+.facts div{font-size:14px;color:var(--muted)}
+.facts b{display:block;font:500 26px/1.2 'Fraunces',serif;font-variation-settings:'SOFT' 100;color:var(--ink);margin-bottom:2px}
+/* hero product mock */
+.mock{position:relative}
+.screen{background:#fff;border-radius:22px;box-shadow:0 1px 0 var(--line),0 40px 80px -24px #13262B33,0 0 0 1px #13262B0f;overflow:hidden}
+.screen-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.screen-top i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.screen-top span{margin-left:8px;background:var(--bg);border-radius:8px;padding:4px 12px;flex:1;max-width:240px}
+.screen-body{display:grid;grid-template-columns:150px 1fr}
+.side{background:#FCFAF5;border-right:1px solid var(--line);padding:16px 10px;display:grid;gap:4px;align-content:start;font-size:13px}
+.side div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;color:var(--muted);font-weight:500}
+.side div.on{background:var(--teal-l);color:var(--teal-d)}
+.side svg{width:15px;height:15px;flex:none}
+.main{padding:18px}
+.main h4{margin:0 0 12px;font:600 15px/1.2 'Plus Jakarta Sans'}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile small{display:block;font-size:11px;color:var(--muted)}
+.tile b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile.warn{background:var(--amber-l);border-color:#E9A23B55}
+.list{border:1px solid var(--line);border-radius:12px;font-size:12.5px}
+.list .lh{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.list .li{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.list .li:last-child{border:0}
+.pill{font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.pill.a{background:var(--amber-l);color:var(--amber-d)}.pill.r{background:var(--red-l);color:var(--red)}
+.float{position:absolute;left:-92px;bottom:-56px;width:236px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 30px 60px -18px #13262B40,0 0 0 1px #13262B0f}
+.float .k{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.float .k i{width:8px;height:8px;border-radius:50%;background:#25A35A;box-shadow:0 0 0 4px #25A35A22}
+.float b{display:block;font:500 20px/1.25 'Fraunces',serif;font-variation-settings:'SOFT' 100;margin:6px 0 2px}
+.float p{font-size:13px;color:var(--muted)}
+.float .wa{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#E7F6EC;color:#14753A;border-radius:100px;padding:9px;font-size:13px;font-weight:600}
+.float .wa svg{width:16px;height:16px}
+.badge-qty{position:absolute;right:-22px;top:58px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:12px;box-shadow:0 20px 40px -14px #13262B66}
+.badge-qty b{display:block;font:500 19px/1.2 'Fraunces',serif;font-variation-settings:'SOFT' 100;color:var(--amber)}
+/* problem strip */
+.strip{background:#fff;border-block:1px solid var(--line);padding:30px 0}
+.strip .wrap{display:flex;align-items:center;justify-content:center;gap:16px 40px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.strip b{color:var(--ink);font-weight:600}
+.strip .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:10px;vertical-align:middle}
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.feat{background:var(--card);border-radius:var(--r);padding:26px 22px 20px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 22px 40px -20px #13262B33}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:22px;height:22px}
+.ico.t{background:var(--teal-l);color:var(--teal)}.ico.a{background:var(--amber-l);color:var(--amber-d)}
+.feat h3{font-size:22px;margin-bottom:8px}
+.feat p{font-size:15px;color:var(--muted);flex:1}
+.feat .meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}
+.feat .meta b{color:var(--ink);font-weight:600}
+/* compare */
+.cmp{background:var(--teal-xl)}
+.cmp .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5C55' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.ba{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -30px #13262B44,0 0 0 1px #13262B12}
+.ba>div{padding:26px 24px 28px;min-height:420px;position:relative}
+.ba .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:100px;padding:5px 12px;margin-bottom:18px}
+.khata{background:#F6EBD9;background-image:repeating-linear-gradient(#F6EBD9 0 33px,#D9C3A0 33px 34px)}
+.khata .tag{background:#fff;color:#8A5A1C}
+.khata .line{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-size:17px;line-height:34px;color:#3C2A14;display:flex;justify-content:space-between;opacity:.88}
+.khata .line s{color:#B42318;text-decoration-thickness:2px}
+.khata .line em{font-style:normal;font-family:'Plus Jakarta Sans';direction:ltr;font-size:14px}
+.khata .scrib{position:absolute;right:22px;bottom:22px;transform:rotate(-6deg);background:#fff8;border:2px dashed #B42318aa;color:#B42318;font:600 14px/1.3 'Plus Jakarta Sans';border-radius:10px;padding:8px 12px;max-width:170px}
+.after{background:#fff}
+.after .tag{background:var(--teal-l);color:var(--teal)}
+.ledger{font-size:13.5px}
+.ledger .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ledger .row span{color:var(--muted)}
+.ledger .row b{font-variant-numeric:tabular-nums}
+.ledger .tot{margin-top:14px;background:var(--teal-xl);border-radius:12px;padding:14px}
+.ledger .tot small{display:block;color:var(--muted);font-size:12px}
+.ledger .tot b{font:500 26px/1.2 'Fraunces',serif;font-variation-settings:'SOFT' 100;color:var(--teal-d)}
+.note{margin-top:12px;font-size:13px;color:var(--muted)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:30px 26px;box-shadow:0 0 0 1px var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font:600 18px/1 'Fraunces',serif;margin-bottom:20px}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15.5px}
+.step .chip{display:inline-block;margin-top:16px;font-size:13px;background:var(--amber-l);color:var(--amber-d);border-radius:8px;padding:5px 10px;font-weight:600}
+/* statement band */
+.band{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#0F5C5566,#13262B00);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.band .eyebrow{background:#ffffff14;color:#E3EFEC}
+.band .big{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-weight:700;font-size:clamp(48px,7vw,88px);line-height:2.1;color:var(--amber);max-width:none;margin:10px auto 0;text-align:center}
+.band h2{font-size:clamp(28px,3.4vw,40px);font-style:italic;font-weight:500;margin-top:18px}
+.band p{color:#C9D6D4;max-width:640px;margin:18px auto 0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;text-align:left}
+.pillar{border:1px solid #ffffff1f;border-radius:18px;padding:22px}
+.pillar b{display:block;font:500 21px/1.3 'Fraunces',serif;font-variation-settings:'SOFT' 100;margin-bottom:6px}
+.pillar span{font-size:15px;color:#C9D6D4}
+/* pricing */
+.prices .wrap{display:grid;grid-template-columns:.62fr 1.38fr;gap:48px;align-items:start}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{background:#fff;border-radius:var(--r);padding:26px 22px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.plan.hot{box-shadow:0 0 0 2px var(--teal),0 26px 50px -26px #0F5C5566;position:relative}
+.plan.hot::before{content:"Most popular";position:absolute;top:-13px;left:22px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:100px;padding:4px 12px}
+.plan h3{font-size:24px}
+.plan .p{margin:14px 0 6px;font:500 32px/1 'Fraunces',serif;font-variation-settings:'SOFT' 100;white-space:nowrap}
+.plan .p small{font:500 14px 'Plus Jakarta Sans';color:var(--muted)}
+.plan .for{font-size:14px;color:var(--muted);min-height:44px}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;align-content:start;font-size:14.5px;flex:1}
+.plan li{display:flex;gap:9px}
+.plan li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;transform:rotate(45deg);background:var(--amber)}
+.plan .btn{width:100%;padding:12px}
+.pnote{margin-top:16px;font-size:14px;color:var(--muted)}
+/* faq */
+.faq .head{text-align:center}
+.qa{max-width:820px;margin:42px auto 0;border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;cursor:pointer;font:500 21px/1.3 'Fraunces',serif;font-variation-settings:'SOFT' 100}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;transition:transform .25s}
+.qa summary i::before{content:"+";font:600 18px/1 'Plus Jakarta Sans';color:var(--teal)}
+.qa details[open] summary i{transform:rotate(45deg)}
+.qa details p{padding:0 4px 24px;color:var(--muted);max-width:700px}
+/* demo form */
+.book{background:var(--teal-xl)}
+.book .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.side-facts{margin-top:26px;display:grid;gap:12px;font-size:16px}
+.side-facts b{font-weight:700}
+.form{background:#fff;border-radius:26px;padding:34px;box-shadow:0 30px 70px -32px #13262B40,0 0 0 1px #13262B0d;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form .full{grid-column:1/-1}
+.form label,.form legend{display:block;font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form input,.form select{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:16px}
+.form input:focus,.form select:focus{border-color:var(--teal);outline:0;box-shadow:0 0 0 4px #0F5C551f}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:9px 16px;font-size:14.5px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.form .btn{height:54px;font-size:17px}
+.form .ok{display:none;grid-column:1/-1;background:var(--teal-l);color:var(--teal-d);border-radius:12px;padding:14px 16px;font-weight:600}
+.form.sent .ok{display:block}
+/* footer */
+footer{background:#0E1C20;color:#C9D6D4;padding:72px 0 36px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer .brand{display:flex;align-items:center;gap:10px;color:#fff}
+footer .brand b{font:600 28px/1 'Fraunces',serif;font-variation-settings:'SOFT' 100}
+footer .brand .ur{font-size:18px;color:var(--amber);line-height:1;margin-top:6px}
+footer .brand svg{width:48px;height:34px}
+footer p.tag{margin-top:14px;font-size:15px;max-width:300px}
+footer h4{color:#fff;margin:0 0 14px;font-size:15px;font-weight:700}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .base{border-top:1px solid #ffffff1a;margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#8FA3A6}
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:1000px){
+  .links,.nav .btn-p{display:none}.burger{display:block}
+  .nav.open .links{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:20px 24px 28px;gap:16px;box-shadow:0 20px 30px #13262B14}
+  .hero .wrap,.cmp .wrap,.prices .wrap,.book .wrap{grid-template-columns:1fr}
+  .mock{margin:10px 20px 40px}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:76px 0}.hero{padding:124px 0 56px}
+  .fgrid,.steps,.pillars{grid-template-columns:1fr}
+  .screen-body{grid-template-columns:1fr}.side{display:none}
+  .tile b{font-size:16px}
+  .mock{margin:10px 0 0}
+  .float{position:relative;left:auto;bottom:auto;width:auto;margin:14px 14px 0}
+  .badge-qty{right:8px;top:-18px}
+  .ba{grid-template-columns:1fr}.ba>div{min-height:0}
+  .form{grid-template-columns:1fr;padding:24px}
+  .logo .ur{display:none}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="60 180 400 270">
+      <path fill="currentColor" d="M70 318C110 410 220 440 306 432C380 426 436 384 446 290C420 350 368 384 296 388C210 392 128 374 70 318Z"/>
+      <g fill="#E9A23B"><path d="M170 296L206 332L170 368L134 332Z"/><path d="M262 296L298 332L262 368L226 332Z"/><path d="M354 296L390 332L354 368L318 332Z"/><path d="M216 250L252 286L216 322L180 286Z"/><path d="M308 250L344 286L308 322L272 286Z"/></g>
+      <path fill="currentColor" d="M262 204L298 240L262 276L226 240Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ambaar home"><svg style="color:var(--teal)"><use href="#mark"/></svg><b>Ambaar</b><span class="ur" lang="ur">انبار</span></a>
+    <ul class="links" id="links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-p" href="#demo">Book a free demo</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For distributors &amp; wholesalers</span>
+      <h1 id="h1">Every carton, <em>counted.</em></h1>
+      <p class="lead">Ambaar keeps your <strong>stock, invoices and udhaar</strong> in one place, so you always know what’s in the godown, what to reorder and who owes you what. On any phone, from anywhere.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#demo">Book a free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-s" href="#how">See how it works</a>
+      </div>
+      <div class="facts">
+        <div><b>3 ctn + 5 pcs</b>Cartons &amp; pieces, together</div>
+        <div><b>WhatsApp</b>Invoices sent in a tap</div>
+        <div><b>Any phone</b>Nothing to install</div>
+      </div>
+    </div>
+
+    <div class="mock" aria-label="Ambaar dashboard preview">
+      <div class="screen">
+        <div class="screen-top"><i></i><i></i><i></i><span>app.ambaar.pk/dashboard</span></div>
+        <div class="screen-body">
+          <div class="side">
+            <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg>Invoices</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Customers</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Suppliers</div>
+          </div>
+          <div class="main">
+            <h4>Today at a glance</h4>
+            <div class="tiles">
+              <div class="tile"><small>Stock value</small><b>Rs 1,842,500</b></div>
+              <div class="tile"><small>Receivables</small><b>Rs 386,240</b></div>
+              <div class="tile"><small>Sales this week</small><b>Rs 612,900</b></div>
+              <div class="tile warn"><small>Low stock</small><b>4 items</b></div>
+            </div>
+            <div class="list">
+              <div class="lh"><span>Reorder soon</span><span>On hand</span></div>
+              <div class="li"><span>Dishwash Bar 225g</span><span class="pill r">0 pcs</span></div>
+              <div class="li"><span>Mineral Water 500ml</span><span class="pill a">4 ctn</span></div>
+              <div class="li"><span>Nihari Masala 60g</span><span class="pill a">1 ctn + 20 pcs</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float">
+        <div class="k"><i></i>Invoice SI-000124 posted</div>
+        <b>Al-Madina General Store</b>
+        <p>12 ctn Cola 1.5L · 1 ctn Biryani Masala · <strong style="color:var(--ink)">Rs 25,200</strong></p>
+        <div class="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6 0 1.2Z"/></svg>Sent on WhatsApp</div>
+      </div>
+      <div class="badge-qty">Stock updated<b>−12 ctn</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" role="note">
+  <div class="wrap">
+    <span><span class="dot"></span>No more <b>stock that doesn’t match</b> the register</span>
+    <span><span class="dot"></span>No more <b>forgotten udhaar</b></span>
+    <span><span class="dot"></span>No more <b>hand-written bills</b></span>
+  </div>
+</div>
+
+<section id="features" aria-labelledby="ft-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Features <span class="ur" lang="ur">خصوصیات</span></span>
+      <h2 class="h2" id="ft-h">Everything your godown needs.</h2>
+      <p class="lead">Built around how distributors actually trade: by the carton, on credit, over WhatsApp. Nothing you have to learn twice.</p>
+    </div>
+    <div class="fgrid reveal">
+      <article class="feat"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Cartons &amp; pieces</h3><p>Buy by the carton, sell loose. Stock shows as “3 ctn + 5 pcs”, exactly how you count it.</p><div class="meta"><span>Stock</span><b>Always exact</b></div></article>
+      <article class="feat"><div class="ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Sales invoices</h3><p>Multi-item invoices with numbering, discounts and a clean print. Stock goes down by itself.</p><div class="meta"><span>Per invoice</span><b>Under a minute</b></div></article>
+      <article class="feat"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Purchases</h3><p>Record supplier bills as they arrive. Stock goes up, costs are kept for your profit figures.</p><div class="meta"><span>Suppliers</span><b>Bills matched</b></div></article>
+      <article class="feat"><div class="ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><h3>Udhaar &amp; payments</h3><p>Every customer’s balance at a glance, with credit limits and part payments in cash, bank or wallet.</p><div class="meta"><span>Receivables</span><b>Who owes what</b></div></article>
+      <article class="feat"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 1 6 6c0 5 2 6.5 2 6.5H4S6 14 6 9a6 6 0 0 1 6-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Low-stock alerts</h3><p>Set a reorder level per product. Ambaar tells you what’s running out before a customer does.</p><div class="meta"><span>Reorder</span><b>Before it’s gone</b></div></article>
+      <article class="feat"><div class="ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19Z"/><path d="M9 10h6M9 13.5h4"/></svg></div><h3>WhatsApp &amp; print</h3><p>Share an invoice as a PDF on WhatsApp or print it on the shop printer. Your name, your logo.</p><div class="meta"><span>Sharing</span><b>One tap</b></div></article>
+      <article class="feat"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.6.6 2.6 2.2 3 5"/></svg></div><h3>Staff &amp; roles</h3><p>Give your salesman a login without showing him your cost prices or profit.</p><div class="meta"><span>Team</span><b>Owner stays in control</b></div></article>
+      <article class="feat"><div class="ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Reports</h3><p>Sales, purchases, stock value and profit by month and by product. Export to Excel any time.</p><div class="meta"><span>Numbers</span><b>Real, not guessed</b></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="cmp" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">From khata to clarity</span>
+      <h2 class="h2" id="ba-h">The register, minus the guesswork.</h2>
+      <p class="lead">Ambaar keeps the habits that work: a running hisaab for every customer. It drops the ones that don’t: re-adding totals and hunting through pages.</p>
+      <ul class="ticks">
+        <li>Stock is calculated from every purchase and sale, so it can’t silently drift</li>
+        <li>Balances update the moment a payment is recorded</li>
+        <li>Every change is dated and signed with who made it</li>
+      </ul>
+    </div>
+    <div class="ba reveal" role="img" aria-label="A handwritten khata page compared with the same customer account in Ambaar">
+      <div class="khata">
+        <span class="tag">Before · the khata</span>
+        <div class="line" lang="ur"><span>المدینہ جنرل اسٹور</span></div>
+        <div class="line" lang="ur"><span>کولا ۱۲ کارٹن</span><em>13,320</em></div>
+        <div class="line" lang="ur"><span>بریانی مصالحہ ۱ کارٹن</span><em>11,880</em></div>
+        <div class="line" lang="ur"><span>وصول</span><em><s>15,000</s> 10,000</em></div>
+        <div class="line" lang="ur"><span>باقی</span><em>?</em></div>
+        <div class="scrib">Was the 10,000 before or after the cola?</div>
+      </div>
+      <div class="after">
+        <span class="tag">After · Ambaar</span>
+        <div class="ledger">
+          <div class="row"><span>SI-000124 · 18 Nov</span><b>Rs 25,200</b></div>
+          <div class="row"><span>Payment · cash · 20 Nov</span><b style="color:#14753A">− Rs 10,000</b></div>
+          <div class="row"><span>SI-000131 · 21 Nov</span><b>Rs 8,640</b></div>
+          <div class="row"><span>Credit limit</span><b>Rs 150,000</b></div>
+          <div class="tot"><small>Al-Madina General Store owes</small><b>Rs 23,840</b></div>
+        </div>
+        <p class="note">One tap sends this statement to the customer on WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="hw-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2" id="hw-h">Up and running this afternoon.</h2>
+      <p class="lead">No server, no installation, no IT person. If you can use WhatsApp, you can use Ambaar.</p>
+    </div>
+    <div class="steps reveal">
+      <article class="step"><h3>Add what’s on the shelf</h3><p>Enter your products with carton sizes and today’s stock, or send us your Excel sheet and we’ll set it up with you.</p><span class="chip">About 30 minutes</span></article>
+      <article class="step"><h3>Bill and buy as usual</h3><p>Make sales invoices, record supplier bills and payments. Stock and balances update on their own.</p><span class="chip">From day one</span></article>
+      <article class="step"><h3>Know your numbers</h3><p>Open the dashboard to see stock value, what to reorder and who owes you, any time, on any phone.</p><span class="chip">Every morning</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="bd-h">
+  <div class="wrap">
+    <span class="eyebrow">Our promise</span>
+    <p class="big" lang="ur">ہر کارٹن کا حساب</p>
+    <h2 id="bd-h">An account of every carton.</h2>
+    <p>Ambaar means storehouse. We built it for the traders of Jodia Bazaar, Shah Alam Market and every godown in between, where business runs on trust and the numbers should too.</p>
+    <div class="pillars">
+      <div class="pillar"><b>Your data stays yours</b><span>Each business is fully separated. Export everything, any time.</span></div>
+      <div class="pillar"><b>Made for credit trade</b><span>Udhaar, part payments and credit limits are built in, not bolted on.</span></div>
+      <div class="pillar"><b>Local, and here to help</b><span>Onboarding and support in Urdu or English, on WhatsApp.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="prices" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Simple pricing</span>
+      <h2 class="h2" id="pr-h">Pay monthly. Cancel any time.</h2>
+      <p class="lead">Every plan includes invoices, stock, udhaar and WhatsApp sharing. Start free and upgrade when your team grows.</p>
+      <p class="pnote">Early partners get onboarding and data setup free.</p>
+    </div>
+    <div class="plans reveal">
+      <article class="plan"><h3>Starter</h3><div class="p">Free</div><p class="for">For a single shop getting off the register.</p><ul><li>1 user</li><li>Up to 100 products</li><li>Invoices &amp; udhaar</li><li>WhatsApp sharing</li></ul><a class="btn btn-s" href="#demo">Start free</a></article>
+      <article class="plan hot"><h3>Business</h3><div class="p">Rs 2,500 <small>/ month</small></div><p class="for">For a growing distributor with a small team.</p><ul><li>Up to 5 users &amp; roles</li><li>Unlimited products</li><li>Reports &amp; Excel export</li><li>Low-stock alerts</li></ul><a class="btn btn-p" href="#demo">Book a demo</a></article>
+      <article class="plan"><h3>Distributor</h3><div class="p">Rs 6,000 <small>/ month</small></div><p class="for">For multi-salesman operations and high volumes.</p><ul><li>Unlimited users</li><li>Priority WhatsApp support</li><li>Customer statements</li><li>Data setup included</li></ul><a class="btn btn-s" href="#demo">Talk to us</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq" aria-labelledby="faq-h" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2" id="faq-h">Good questions, straight answers.</h2>
+    </div>
+    <div class="qa reveal">
+      <details open><summary>Do I need a computer, or does it work on my phone?<i></i></summary><p>It works in the browser on any Android phone, tablet or computer. You can add it to your home screen like an app. There’s nothing to install.</p></details>
+      <details><summary>Is my business data safe?<i></i></summary><p>Each business’s data is kept completely separate, sent over an encrypted connection and backed up. You can export all of it whenever you like.</p></details>
+      <details><summary>Can my salesman use it without seeing my profit?<i></i></summary><p>Yes. Staff accounts can make invoices and record payments, while cost prices, profit and reports stay visible only to the owner.</p></details>
+      <details><summary>What if the internet goes down?<i></i></summary><p>Ambaar needs a connection to save your work, and it uses very little data, so mobile data is enough. Offline entry is on our roadmap.</p></details>
+      <details><summary>Can you move my existing records over?<i></i></summary><p>Yes. Send us your product list and customer balances in Excel or even as photos of the register, and we’ll set up your opening stock and udhaar with you.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="book" aria-labelledby="bk-h">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Free demo</span>
+      <h2 class="h2" id="bk-h">See your own godown in Ambaar.</h2>
+      <p class="lead">Tell us a little about your business. We’ll call you on WhatsApp and show Ambaar with your own products in 20 minutes.</p>
+      <div class="side-facts">
+        <span><b>No obligation.</b> The Starter plan stays free.</span>
+        <span><b>Urdu or English,</b> whichever you prefer.</span>
+        <span><b>Your data</b> is never shared with anyone.</span>
+      </div>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <div><label for="bn">Business name</label><input id="bn" name="bn" placeholder="e.g. Al-Madina Traders" required></div>
+      <div><label for="ph">WhatsApp number</label><input id="ph" name="ph" inputmode="tel" placeholder="e.g. 0300 123 4567" required></div>
+      <div><label for="city">City</label><select id="city" name="city"><option>Karachi</option><option>Lahore</option><option>Islamabad / Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option><option>Quetta</option><option>Other</option></select></div>
+      <div><label for="sku">Number of products</label><select id="sku" name="sku"><option>Under 100</option><option>100 – 500</option><option>500 – 2,000</option><option>More than 2,000</option></select></div>
+      <fieldset class="full"><legend>What do you trade?</legend><div class="seg"><button type="button" aria-pressed="true">FMCG &amp; grocery</button><button type="button" aria-pressed="false">Beverages</button><button type="button" aria-pressed="false">Pharma</button><button type="button" aria-pressed="false">Hardware</button><button type="button" aria-pressed="false">Other</button></div></fieldset>
+      <button class="btn btn-p full" type="submit">Request my demo</button>
+      <p class="ok" role="status">Shukriya! We’ll message you on WhatsApp within one working day.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand"><svg style="color:#5FB8A8"><use href="#mark"/></svg><b>Ambaar</b><span class="ur" lang="ur">انبار</span></div>
+        <p class="tag">Stock, invoices and udhaar for Pakistan’s distributors and wholesalers.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#top">About Ambaar</a></li><li><a href="#demo">Book a demo</a></li><li><a href="#faq">Data &amp; privacy</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>WhatsApp: 0300 000 0000</li><li>hello@ambaar.example</li><li>Karachi, Pakistan</li></ul></div>
+    </div>
+    <div class="base"><span>Designed &amp; developed by TMX Digital Solutions.</span><span>© 2026 Ambaar · ہر کارٹن کا حساب</span></div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+  const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  const form=document.getElementById('form');
+  form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+    form.querySelectorAll('input[required]').forEach(i=>{const bad=!i.value.trim();i.style.borderColor=bad?'var(--red)':'';if(bad&&ok){i.focus();ok=false}});
+    if(ok)form.classList.add('sent')});
+})();
+</script>
+</body>
+</html>
