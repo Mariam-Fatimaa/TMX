@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
+import Chatbot from "@/components/chatbot/chatbot";
 
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({
         <main>{children}</main>
 
         <Footer />
+        <Chatbot />
 
       </body>
     </html>
