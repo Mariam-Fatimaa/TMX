@@ -1,6 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { featuredProjects, projects } from "@/data/projects";
+function ArrowUpRight({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M7 17L17 7" />
+      <path d="M7 7H17V17" />
+    </svg>
+  );
+}
 
 export default function SelectedWork() {
   return (
@@ -23,9 +41,10 @@ export default function SelectedWork() {
 
           <Link
             href="/work"
-            className="text-[14px] font-medium text-neutral-700 transition-colors hover:text-black"
+            className="group inline-flex items-center gap-2 text-[14px] font-medium text-neutral-700 transition-colors hover:text-black"
           >
-            View all {projects.length} projects ↗
+            View all {projects.length} projects
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -99,7 +118,7 @@ export default function SelectedWork() {
 
                     <div className="mt-3 flex items-center justify-between border-t border-white/20 pt-3 text-[12px]">
                       <span>View Project</span>
-                      <span className="text-lg">↗</span>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </div>
                   </div>
 
