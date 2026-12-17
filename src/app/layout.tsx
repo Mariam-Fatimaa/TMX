@@ -12,14 +12,38 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tmx-digital-solutions.vercel.app"),
-  title: {
-    default: "TMX Digital Solutions",
-    template: "%s | TMX Digital Solutions",
-  },
+  metadataBase: new URL(
+    "https://tmx-digital-solutions.vercel.app"
+  ),
+
+  title: "TMX Digital Solutions",
 
   description:
     "Design and development solutions for modern digital businesses.",
+
+  openGraph: {
+    title: "TMX Digital Solutions",
+    description:
+      "We Design. We Develop. You Grow.",
+    url: "https://tmx-digital-solutions.vercel.app",
+    siteName: "TMX Digital Solutions",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "TMX Digital Solutions",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "TMX Digital Solutions",
+    description: "We Design. We Develop. You Grow.",
+    images: ["public/og-image.png"],
+  },
 };
 
 export default function RootLayout({
