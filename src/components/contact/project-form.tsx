@@ -59,31 +59,92 @@ export default function ProjectForm() {
     setStep((current) => Math.min(current + 1, 2));
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const next: Errors = {};
-    if (!name.trim()) next.name = "Please enter your name.";
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) next.email = "Enter a valid email address.";
-    if (message.trim().length < 10) next.message = "Tell us a little more (at least 10 characters).";
-    setErrors(next);
-    if (Object.keys(next).length) return;
 
-    const lines = [
-      `Name: ${name.trim()}`, `Email: ${email.trim()}`,
-      company.trim() && `Company / website: ${company.trim()}`,
-      `Project type: ${types.join(", ")}`, budget && `Budget: ${budget}`,
-      timeline && `Timeline: ${timeline}`, reference && `Reference: ${reference}`,
-      ``, `Project description:`, message.trim(),
-    ].filter((line): line is string => typeof line === "string" && line.length > 0);
-    const subject = `Project enquiry: ${types.join(", ")}`;
-    const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setBriefPrepared(true);
-    window.location.href = mailto;
+  
+
+function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const next: Errors = {};
+
+  if (types.length === 0) {
+    next.types = "Choose at least one project type.";
   }
+
+  if (!name.trim()) {
+    next.name = "Please enter your name.";
+  }
+
+  if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+    next.email = "Enter a valid email address.";
+  }
+
+  if (message.trim().length < 10) {
+    next.message = "Please provide a brief project description.";
+  }
+
+  setErrors(next);
+
+  if (Object.keys(next).length > 0) return;
+
+  const clientName = name.trim();
+  const clientEmail = email.trim();
+  const companyName = company.trim();
+  const projectType = types.join(", ");
+
+  const subject = `Project Inquiry — ${projectType}`;
+
+  const budgetText = budget
+    ? ` My estimated budget is ${budget}.`
+    : "";
+
+  const timelineText = timeline
+    ? ` Ideally, I'd like to get started ${timeline === "As soon as possible"
+        ? "as soon as possible"
+        : timeline === "Within a month"
+        ? "within the next month"
+        : timeline === "1 – 3 months"
+        ? "within the next 1–3 months"
+        : "with a flexible timeline"
+      }.`
+    : "";
+
+  const referenceText = reference
+    ? ` I also came across your project "${reference}", which caught my attention.`
+    : "";
+
+  const companyText = companyName
+    ? ` for ${companyName}`
+    : "";
+
+  const body = `Hello TMX Team,
+
+I'm reaching out to discuss a potential ${projectType} project${companyText} and explore the possibility of working together.
+
+${message.trim()}
+
+${budgetText}${timelineText}${referenceText}
+
+I'd appreciate the opportunity to discuss my requirements further and learn more about your approach, availability, and the next steps.
+
+Looking forward to hearing from you.
+
+Best regards,
+${clientName}
+${clientEmail}`;
+
+  const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(body)}`;
+
+  setBriefPrepared(true);
+  window.location.href = mailto;
+}
+
 
   if (briefPrepared) return (
     <div id="project-brief" className="rounded-[22px] border border-black/10 bg-white p-7 sm:p-10" aria-live="polite">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white"><Check size={22}/></span>
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white"><Check size={22} /></span>
       <h2 className="mt-7 text-[clamp(2rem,4vw,3rem)] font-medium tracking-[-0.05em]">Your brief is ready.</h2>
       <p className="mt-4 max-w-[500px] text-[15px] leading-[1.75] text-neutral-600">
         Your email app should open with the details filled in. <strong className="font-medium text-neutral-900">You still need to press Send in your email app.</strong> If it did not open, email us at <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-4">{siteConfig.email}</a>.

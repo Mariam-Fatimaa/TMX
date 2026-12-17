@@ -19,9 +19,9 @@ const services = [
 ];
 
 const socials = [
-  { label: "LinkedIn", href: "#" },
-  { label: "Instagram", href: "#" },
-  { label: "Behance", href: "#" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/tmx-digital-solutions-19b028457/" },
+  { label: "Instagram", href: "https://www.instagram.com/tmxdigitalsolutions/" },
+  // { label: "Behance", href: "#" },
 ];
 
 export default function Footer() {
