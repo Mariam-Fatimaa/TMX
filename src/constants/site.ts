@@ -8,7 +8,7 @@ export const siteConfig = {
   description:
     "TMX Digital Solutions is a digital design and development studio creating websites, applications and digital products.",
 
-  email: "hello@tmxdigitalsolutions.com",
+  email: "tmxdigitalsolutions@gmail.com",
 
   links: {
     instagram: "",

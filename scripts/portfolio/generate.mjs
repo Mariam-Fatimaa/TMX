@@ -21,7 +21,7 @@ const projects = JSON.parse(await fs.readFile(path.join(root, "src", "data", "pr
 
 const SITE = "https://tmx-digital-solutions.vercel.app";
 const BASE_URL = (process.env.DEMO_BASE_URL || `${SITE}/demos/`).replace(/\/?$/, "/");
-const EMAIL = "hello@tmxdigitalsolutions.com";
+const EMAIL = "tmxdigitalsolutions@gmail.com";
 const YEAR = new Date().getFullYear();
 
 const executablePath = [
