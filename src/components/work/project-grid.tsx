@@ -13,8 +13,8 @@ export default function ProjectGrid({
     activeCategory === "All"
       ? projects
       : projects.filter(
-          (project) => project.category === activeCategory
-        );
+        (project) => project.category === activeCategory
+      );
 
   return (
     <section>
@@ -26,9 +26,8 @@ export default function ProjectGrid({
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
-              className={`group block ${
-                isLarge ? "md:col-span-2" : ""
-              }`}
+              className={`group block ${isLarge ? "md:col-span-2" : ""
+                }`}
             >
               {/* Image */}
               <div
@@ -39,10 +38,9 @@ export default function ProjectGrid({
                   border
                   border-black/5
                   bg-neutral-100
-                  ${
-                    isLarge
-                      ? "aspect-[16/8]"
-                      : "aspect-[4/3]"
+                  ${isLarge
+                    ? "aspect-[16/8]"
+                    : "aspect-[4/3]"
                   }
                 `}
               >
@@ -64,22 +62,52 @@ export default function ProjectGrid({
               </div>
 
               {/* Project Info */}
-              <div className="mt-4 flex items-start justify-between gap-6">
-                <div>
-                  <h2 className="text-[22px] font-medium tracking-[-0.035em] md:text-[26px]">
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <h2 className="text-[20px] font-medium tracking-[-0.035em] md:text-[26px]">
                     {project.title}
                   </h2>
 
-                  <p className="mt-1 max-w-[520px] text-[14px] text-neutral-500">
+                  <p className="mt-1 max-w-[520px] text-[13px] text-neutral-500 md:text-[14px]">
                     {project.description}
+                  </p>
+
+                  <p className="mt-2 text-[12px] text-neutral-400 md:text-[13px]">
+                    {project.type} · {project.year}
                   </p>
                 </div>
 
-                <p className="shrink-0 text-right text-[13px] text-neutral-400">
-                  {project.type}
-                  <br />
-                  {project.year}
-                </p>
+                {/* Project Arrow */}
+                <div
+                  className="
+      flex h-10 w-10 shrink-0
+      items-center justify-center
+      rounded-full border border-neutral-200
+      text-neutral-900
+      transition-all duration-300
+      group-hover:border-neutral-900
+      group-hover:bg-neutral-900
+      group-hover:text-white
+      md:h-12 md:w-12
+    "
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:rotate-12"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </div>
               </div>
             </Link>
           );
